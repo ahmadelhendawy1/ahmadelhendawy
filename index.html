@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI for Teachers | Ahmad Elhendawy</title>
+    <meta name="description" content="Empowering educators with practical AI skills. We offer specialized courses in prompt engineering, interactive content creation, and AI integration for the modern classroom. Transform your teaching experience today.">
+    <meta name="author" content="Ahmad Elhendawy">
+    <meta name="theme-color" content="#3378C1">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3378C1',
+                        secondary: '#7c3aed',
+                        accent: '#CBBB10',
+                        brandBg: '#DA7E16',
+                        darkBg: '#111827',
+                        darkSurface: '#1F2937',
+                        whatsapp: '#25D366',
+                        whatsappDark: '#128C7E'
+                    },
+                    fontFamily: {
+                        serif: ['"Merriweather"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base OKLCH Definitions for advanced usage if needed */
+        :root {
+            --color-primary: oklch(53.5% 0.13 252);
+            --color-secondary: oklch(56% 0.2 285);
+            --color-accent: oklch(76% 0.17 103);
+            --color-brand-bg: oklch(65% 0.18 55);
+        }
+
+        /* CLS-Safe Animations */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Focus Styles for Accessibility */
+        *:focus-visible {
+            outline: 3px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        /* Print Stylesheet */
+        @media print {
+            nav, .no-print, .accessibility-bar, .fixed { display: none !important; }
+            body { background: white !important; color: black !important; }
+            .print-break { page-break-before: always; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        .dark ::-webkit-scrollbar-track { background: #1f2937; }
+        ::-webkit-scrollbar-thumb { background: #3378C1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-900 dark:bg-darkBg dark:text-gray-100 transition-colors duration-300 antialiased text-base" id="body">
+
+    <div class="accessibility-bar bg-gray-200 dark:bg-gray-800 p-2 flex justify-between items-center text-sm no-print">
+        <div id="google_translate_element"></div>
+        <div class="flex space-x-4">
+            <button id="btn-decrease-font" class="px-2 py-1 bg-gray-300 dark:bg-gray-700 rounded hover:bg-gray-400 focus:ring-2 focus:ring-accent" aria-label="Decrease Font Size">A-</button>
+            <button id="btn-reset-font" class="px-2 py-1 bg-gray-300 dark:bg-gray-700 rounded hover:bg-gray-400 focus:ring-2 focus:ring-accent" aria-label="Reset Font Size">A</button>
+            <button id="btn-increase-font" class="px-2 py-1 bg-gray-300 dark:bg-gray-700 rounded hover:bg-gray-400 focus:ring-2 focus:ring-accent" aria-label="Increase Font Size">A+</button>
+            <button id="theme-toggle" class="px-2 py-1 bg-primary text-white rounded hover:bg-opacity-90 focus:ring-2 focus:ring-accent" aria-label="Toggle Dark Mode">🌓 Theme</button>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-50 bg-white dark:bg-darkSurface shadow-md no-print">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl font-serif font-bold text-primary dark:text-blue-400">Edulixa-360</span>
+            </div>
+            <nav class="hidden md:flex space-x-6 font-semibold">
+                <a href="#home" class="hover:text-primary transition-colors">Home</a>
+                <a href="#about" class="hover:text-primary transition-colors">About</a>
+                <a href="#courses" class="hover:text-primary transition-colors">Courses</a>
+                <a href="#grades" class="hover:text-primary transition-colors">Grades & Rules</a>
+                <a href="#resources" class="hover:text-primary transition-colors">Resources</a>
+                <a href="#faq" class="hover:text-primary transition-colors">FAQ</a>
+                <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+            </nav>
+            <button class="md:hidden text-primary focus:outline-none" id="mobile-menu-btn" aria-label="Open Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-darkSurface px-4 py-2 border-t dark:border-gray-700">
+            <a href="#home" class="block py-2">Home</a>
+            <a href="#about" class="block py-2">About</a>
+            <a href="#courses" class="block py-2">Courses</a>
+            <a href="#grades" class="block py-2">Grades</a>
+            <a href="#resources" class="block py-2">Resources</a>
+            <a href="#contact" class="block py-2">Contact</a>
+        </div>
+    </header>
+
+    <div class="bg-accent text-gray-900 px-4 py-2 text-center font-medium shadow-sm no-print">
+        📢 Announcement: Enrollment for 2025-2026 Academic Year is now open!
+    </div>
+
+    <section id="home" class="relative bg-brandBg text-white py-16 md:py-24 lg:py-32 overflow-hidden print-break">
+        <div class="absolute inset-0 bg-gradient-to-br from-brandBg via-brandBg to-primary opacity-95"></div>
+        <div class="container mx-auto px-4 relative z-10 fade-in">
+            <div class="flex flex-col-reverse md:flex-row items-center gap-12">
+                
+                <div class="md:w-3/5 text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-serif font-bold mb-4 leading-tight">AI for Teachers</h1>
+                    <p class="text-xl md:text-2xl font-light mb-10 opacity-90">Easy and applicable AI skills for the modern classroom.</p>
+                    <div class="flex justify-center md:justify-start space-x-4 no-print">
+                        <a href="#courses" class="bg-accent text-gray-900 px-6 py-3 rounded-lg font-bold hover:bg-opacity-90 transition transform hover:-translate-y-1 shadow-lg">Explore Courses</a>
+                        <a href="#contact" class="bg-transparent border-2 border-white px-6 py-3 rounded-lg font-bold hover:bg-white hover:text-primary transition">Book a Session</a>
+                    </div>
+                </div>
+
+                <div class="md:w-2/5 flex justify-center">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-accent to-secondary rounded-full blur opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
+                        
+                        <img src="https://raw.githubusercontent.com/ahmadelhendawy1/PUBLIC-FILES-AD4EDUTECH/main/Gemini_Generated_Image_pbm4l1pbm4l1pbm4.png" 
+                             alt="Ahmad Elhendawy - AI For Teachers" 
+                             class="relative rounded-full w-64 h-64 md:w-80 md:h-80 object-cover object-top border-4 border-white shadow-2xl transition-transform duration-300 group-hover:scale-105">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-4 -mt-8 relative z-20 no-print">
+        <div class="bg-white dark:bg-darkSurface p-4 rounded-xl shadow-lg flex items-center border border-gray-100 dark:border-gray-700">
+            <input type="text" id="site-search" placeholder="Search courses, resources, or topics..." class="w-full bg-transparent border-none focus:ring-0 text-gray-900 dark:text-white px-4 py-2" aria-label="Search site">
+            <button class="bg-primary text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition flex items-center gap-2" aria-label="Submit Search">🔍 Search</button>
+        </div>
+    </section>
+
+    <section id="about" class="py-16 container mx-auto px-4 fade-in">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/3">
+                <div class="w-64 h-64 mx-auto rounded-full bg-gradient-to-br from-primary to-secondary p-1 shadow-xl">
+                    <img src="https://raw.githubusercontent.com/ahmadelhendawy1/PUBLIC-FILES-AD4EDUTECH/main/Gemini_Generated_Image_pbm4l1pbm4l1pbm4.png" alt="Ahmad Elhendawy Profile" class="rounded-full w-full h-full object-cover object-top border-4 border-white dark:border-darkSurface">
+                </div>
+            </div>
+            <div class="md:w-2/3">
+                <h2 class="text-3xl font-serif font-bold text-primary dark:text-blue-400 mb-4">Meet Ahmad Elhendawy</h2>
+                <h3 class="text-xl text-secondary dark:text-purple-400 mb-4 font-semibold">AI Educational Teacher Trainer & Technical Engineering Partner</h3>
+                <p class="text-lg leading-relaxed mb-6 border-l-4 border-accent pl-4 italic bg-gray-100 dark:bg-gray-800 py-4 rounded-r">
+                    "I combine a deep understanding of educational needs with advanced technical skills to build and develop EdTech platforms (AI4EduTech). Specializing in Prompt Engineering, developing secure, high-performance web applications, and innovating interactive educational content designed to empower educators and elevate the digital learning experience."
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm bg-white dark:bg-darkSurface p-5 rounded-lg shadow">
+                    <div class="flex items-center"><span class="mr-3 text-lg">📧</span> ahmadelhendawy16@gmail.com</div>
+                    <div class="flex items-center"><span class="mr-3 text-lg">📱</span> +201021612626</div>
+                    <div class="flex items-center"><span class="mr-3 text-lg">🕒</span> Office Hours: 2:00 PM - 9:00 PM</div>
+                    <div class="flex items-center"><span class="mr-3 text-lg">👥</span> Target Audience: Grades 6-9 (School Year 25/26)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="py-16 bg-gray-100 dark:bg-gray-800 print-break fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold text-center text-primary dark:text-blue-400 mb-12">Available Courses</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-darkSurface rounded-xl shadow-md hover:shadow-xl transition-shadow p-6 border-t-4 border-primary flex flex-col h-full">
+                    <div class="flex-grow">
+                        <h3 class="text-2xl font-bold mb-2">AI for Teachers</h3>
+                        <p class="mb-4 text-gray-600 dark:text-gray-400">Master prompt engineering and integrate AI seamlessly into your lesson planning, grading, and classroom management.</p>
+                        <button class="text-primary font-bold hover:underline no-print mb-4 block">View Curriculum &rarr;</button>
+                    </div>
+                    <a href="https://wa.me/201021612626?text=Hello,%20I'm%20interested%20in%20joining%20the%20AI%20for%20Teachers%20course" target="_blank" rel="noopener noreferrer" class="bg-whatsapp text-white px-4 py-3 rounded-lg shadow hover:bg-whatsappDark transition-colors flex items-center justify-center gap-2 font-bold w-full no-print">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.22 5.22 0 0 0-.571-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        Join Now
+                    </a>
+                </div>
+                <div class="bg-white dark:bg-darkSurface rounded-xl shadow-md hover:shadow-xl transition-shadow p-6 border-t-4 border-secondary flex flex-col h-full">
+                    <div class="flex-grow">
+                        <h3 class="text-2xl font-bold mb-2">AI for Students</h3>
+                        <p class="mb-4 text-gray-600 dark:text-gray-400">Empowering 6th-9th graders to use AI ethically for research, interactive learning, and creative problem solving.</p>
+                        <button class="text-primary font-bold hover:underline no-print mb-4 block">View Curriculum &rarr;</button>
+                    </div>
+                    <a href="https://wa.me/201021612626?text=Hello,%20I'm%20interested%20in%20joining%20the%20AI%20for%20Students%20course" target="_blank" rel="noopener noreferrer" class="bg-whatsapp text-white px-4 py-3 rounded-lg shadow hover:bg-whatsappDark transition-colors flex items-center justify-center gap-2 font-bold w-full no-print">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.22 5.22 0 0 0-.571-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        Join Now
+                    </a>
+                </div>
+                <div class="bg-white dark:bg-darkSurface rounded-xl shadow-md hover:shadow-xl transition-shadow p-6 border-t-4 border-accent flex flex-col h-full">
+                    <div class="flex-grow">
+                        <h3 class="text-2xl font-bold mb-2">AI for Business</h3>
+                        <p class="mb-4 text-gray-600 dark:text-gray-400">Streamline administrative tasks, generate interactive content, and leverage AI for educational institution management.</p>
+                        <button class="text-primary font-bold hover:underline no-print mb-4 block">View Curriculum &rarr;</button>
+                    </div>
+                    <a href="https://wa.me/201021612626?text=Hello,%20I'm%20interested%20in%20joining%20the%20AI%20for%20Business%20course" target="_blank" rel="noopener noreferrer" class="bg-whatsapp text-white px-4 py-3 rounded-lg shadow hover:bg-whatsappDark transition-colors flex items-center justify-center gap-2 font-bold w-full no-print">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.22 5.22 0 0 0-.571-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        Join Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="grades" class="py-16 container mx-auto px-4 fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div class="bg-white dark:bg-darkSurface p-8 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-serif font-bold text-primary dark:text-blue-400 mb-6 flex items-center"><span class="mr-2">📊</span> Grading Policy</h2>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-800 rounded">
+                        <span class="font-semibold">Tests</span>
+                        <span class="bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">40%</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-800 rounded">
+                        <span class="font-semibold">Workshop Project</span>
+                        <span class="bg-secondary text-white px-3 py-1 rounded-full text-sm font-bold">30%</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-800 rounded">
+                        <span class="font-semibold">Assignments</span>
+                        <span class="bg-accent text-gray-900 px-3 py-1 rounded-full text-sm font-bold">30%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-darkSurface p-8 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-serif font-bold text-secondary dark:text-purple-400 mb-6 flex items-center"><span class="mr-2">⚖️</span> Classroom Rules</h2>
+                <ul class="space-y-4 list-none">
+                    <li class="flex items-start">
+                        <span class="text-red-500 mr-3 mt-1 text-lg">❗</span>
+                        <span><strong>Attendance:</strong> If you miss 3 sessions, you lose your right to receive a certificate.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-green-500 mr-3 mt-1 text-lg">✅</span>
+                        <span><strong>Completion:</strong> Assignments completion rate must be over 80%.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-yellow-500 mr-3 mt-1 text-lg">⏱️</span>
+                        <span><strong>Punctuality:</strong> If you show up after 10 minutes of the session start, you will be considered absent.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="resources" class="py-16 bg-gray-100 dark:bg-gray-800 print-break fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold text-center text-primary dark:text-blue-400 mb-8">Learning Resources</h2>
+            
+            <div class="flex justify-center mb-10">
+                <a href="https://raw.githubusercontent.com/ahmadelhendawy1/PUBLIC-FILES-AD4EDUTECH/main/msr-bld-alshms-waltaqh-alnqyh.pdf" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-darkSurface p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-l-4 border-accent flex items-center gap-5 max-w-lg w-full group">
+                    <div class="text-5xl group-hover:scale-110 transition-transform">📁</div>
+                    <div>
+                        <h4 class="font-bold text-lg text-gray-900 dark:text-white group-hover:text-primary transition-colors">Clean Energy Project</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">PDF Document Template</p>
+                        <span class="text-primary text-sm font-semibold mt-2 inline-block group-hover:underline">Download / View &rarr;</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
+                <a href="#" class="p-5 bg-white dark:bg-darkSurface rounded-lg shadow hover:shadow-md transition group">
+                    <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">📄</div><div class="font-semibold">Worksheets</div>
+                </a>
+                <a href="#" class="p-5 bg-white dark:bg-darkSurface rounded-lg shadow hover:shadow-md transition group">
+                    <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">📽️</div><div class="font-semibold">Presentations</div>
+                </a>
+                <a href="#" class="p-5 bg-white dark:bg-darkSurface rounded-lg shadow hover:shadow-md transition group">
+                    <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">🎬</div><div class="font-semibold">Videos</div>
+                </a>
+                <a href="#" class="p-5 bg-white dark:bg-darkSurface rounded-lg shadow hover:shadow-md transition group">
+                    <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">🔗</div><div class="font-semibold">Links</div>
+                </a>
+                <a href="#" class="p-5 bg-white dark:bg-darkSurface rounded-lg shadow hover:shadow-md transition group">
+                    <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">📚</div><div class="font-semibold">Study Guides</div>
+                </a>
+                <a href="#" class="p-5 bg-white dark:bg-darkSurface rounded-lg shadow hover:shadow-md transition group">
+                    <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">✍️</div><div class="font-semibold">Practice</div>
+                </a>
+            </div>
+            
+            <div class="mt-12 bg-white dark:bg-darkSurface p-8 rounded-xl shadow-lg border-t-4 border-accent text-center no-print max-w-2xl mx-auto">
+                <h3 class="text-xl font-bold mb-2">Test Your Knowledge</h3>
+                <p class="mb-4 text-gray-600 dark:text-gray-400">Take the weekly interactive prompt engineering quiz to assess your skills.</p>
+                <button class="bg-primary text-white px-6 py-2 rounded shadow hover:bg-blue-700 transition">Start Weekly Quiz</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-16 container mx-auto px-4 fade-in">
+        <h2 class="text-3xl font-serif font-bold text-center text-primary dark:text-blue-400 mb-12">Frequently Asked Questions</h2>
+        <div class="max-w-3xl mx-auto space-y-4">
+            <details class="group bg-white dark:bg-darkSurface p-4 rounded shadow-sm cursor-pointer border border-gray-100 dark:border-gray-700">
+                <summary class="font-semibold text-lg list-none flex justify-between items-center">
+                    Do I need prior coding experience?
+                    <span class="transition group-open:rotate-180 text-primary">▼</span>
+                </summary>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed border-t dark:border-gray-700 pt-4">No! Our courses are designed to be "easy and applicable," focusing on prompt engineering, AI ethics, and platform integration rather than raw coding.</p>
+            </details>
+            <details class="group bg-white dark:bg-darkSurface p-4 rounded shadow-sm cursor-pointer border border-gray-100 dark:border-gray-700">
+                <summary class="font-semibold text-lg list-none flex justify-between items-center">
+                    What happens if I miss an assignment?
+                    <span class="transition group-open:rotate-180 text-primary">▼</span>
+                </summary>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed border-t dark:border-gray-700 pt-4">As per the classroom rules, you must maintain an assignment completion rate of over 80%. Late assignments may incur a grade penalty.</p>
+            </details>
+            <details class="group bg-white dark:bg-darkSurface p-4 rounded shadow-sm cursor-pointer border border-gray-100 dark:border-gray-700">
+                <summary class="font-semibold text-lg list-none flex justify-between items-center">
+                    Will there be hands-on projects?
+                    <span class="transition group-open:rotate-180 text-primary">▼</span>
+                </summary>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed border-t dark:border-gray-700 pt-4">Yes, the Workshop Project accounts for 30% of your final grade and is entirely hands-on, focusing on creating applicable AI content for your specific needs.</p>
+            </details>
+        </div>
+    </section>
+
+    <section id="contact" class="py-16 bg-brandBg bg-opacity-10 dark:bg-opacity-5 print-break fade-in">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-white dark:bg-darkSurface rounded-xl shadow-xl overflow-hidden flex flex-col md:flex-row border border-gray-100 dark:border-gray-700">
+                <div class="bg-primary text-white p-10 md:w-1/3 flex flex-col justify-center">
+                    <h2 class="text-2xl font-serif font-bold mb-5">Get in Touch</h2>
+                    <p class="mb-6 opacity-90">Ready to transform your teaching experience with AI? Contact me for inquiries or booking.</p>
+                    <div class="space-y-4 text-sm">
+                        <p class="flex items-center gap-2">📞 +201021612626</p>
+                        <p class="flex items-center gap-2">✉️ ahmadelhendawy16@gmail.com</p>
+                        <p class="flex items-center gap-2">🌍 Edulixa-360 Platform</p>
+                    </div>
+                </div>
+                <div class="p-10 md:w-2/3 no-print">
+                    <form id="contact-form" class="space-y-4" onsubmit="event.preventDefault(); alert('Form submitted securely! This is a placeholder.');">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-1">Full Name</label>
+                                <input type="text" id="name" required class="w-full border-gray-300 rounded focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 px-3 py-2">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-1">Email</label>
+                                <input type="email" id="email" required class="w-full border-gray-300 rounded focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 px-3 py-2">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium mb-1">Subject / Booking Request</label>
+                            <select id="subject" class="w-full border-gray-300 rounded focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 px-3 py-2">
+                                <option>General Inquiry</option>
+                                <option>Book Office Hours Session</option>
+                                <option>Course Enrollment Question</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-1">Message</label>
+                            <textarea id="message" rows="4" required class="w-full border-gray-300 rounded focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 px-3 py-2"></textarea>
+                        </div>
+                        <button type="submit" class="bg-secondary text-white px-6 py-2.5 rounded shadow hover:bg-purple-700 transition w-full md:w-auto font-semibold">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-darkBg text-gray-400 py-10 text-center border-t border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center space-x-6 mb-6 no-print">
+                <a href="https://www.facebook.com/AhmadelHendawi" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="Facebook">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                </a>
+            </div>
+            <p class="text-sm">&copy; <span id="year"></span> Ahmad Elhendawy | AI4EduTech | Edulixa-360. All rights reserved.</p>
+            <p class="text-xs mt-2 opacity-70">Empowering Educators with Practical AI Skills.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/201021612626?text=Hello,%20I'd%20like%20to%20get%20in%20touch!" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 bg-whatsapp text-white p-4 rounded-full shadow-2xl hover:bg-whatsappDark hover:-translate-y-2 transition-transform duration-300 z-50 no-print flex items-center justify-center" aria-label="Contact me on WhatsApp">
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.22 5.22 0 0 0-.571-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    </a>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            try {
+                new google.translate.TranslateElement({pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
+            } catch (e) {
+                console.log("Translation widget unavailable offline.");
+            }
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
+
+    <script>
+        const App = {
+            state: {
+                baseFontSize: 16
+            },
+
+            init() {
+                this.safeExecute(() => {
+                    document.getElementById('year').textContent = new Date().getFullYear();
+                    this.initTheme();
+                    this.bindEvents();
+                    this.initIntersectionObserver();
+                });
+            },
+
+            // Defensive Execution Wrapper
+            safeExecute(fn) {
+                try {
+                    fn();
+                } catch (error) {
+                    console.error("AI4EduTech App Error:", error);
+                }
+            },
+
+            // Theme Management
+            initTheme() {
+                const storedTheme = localStorage.getItem('theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                
+                if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            },
+
+            toggleTheme() {
+                const html = document.documentElement;
+                if (html.classList.contains('dark')) {
+                    html.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    html.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+            },
+
+            // Font Accessibility
+            changeFontSize(change) {
+                const body = document.getElementById('body');
+                
+                if (change === 0) {
+                    this.state.baseFontSize = 16;
+                } else {
+                    this.state.baseFontSize += change;
+                    if (this.state.baseFontSize < 12) this.state.baseFontSize = 12;
+                    if (this.state.baseFontSize > 24) this.state.baseFontSize = 24;
+                }
+                
+                body.style.fontSize = `${this.state.baseFontSize}px`;
+            },
+
+            // Event Bindings
+            bindEvents() {
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                if(mobileBtn && mobileMenu) {
+                    mobileBtn.addEventListener('click', () => {
+                        mobileMenu.classList.toggle('hidden');
+                    });
+                    mobileMenu.querySelectorAll('a').forEach(link => {
+                        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                    });
+                }
+
+                const themeToggle = document.getElementById('theme-toggle');
+                if(themeToggle) {
+                    themeToggle.addEventListener('click', () => this.toggleTheme());
+                }
+
+                document.getElementById('btn-decrease-font')?.addEventListener('click', () => this.changeFontSize(-2));
+                document.getElementById('btn-increase-font')?.addEventListener('click', () => this.changeFontSize(2));
+                document.getElementById('btn-reset-font')?.addEventListener('click', () => this.changeFontSize(0));
+            },
+
+            // Scroll Animations
+            initIntersectionObserver() {
+                if (!('IntersectionObserver' in window)) return;
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.animationPlayState = 'running';
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                document.querySelectorAll('.fade-in').forEach(el => {
+                    el.style.animationPlayState = 'paused';
+                    observer.observe(el);
+                });
+            }
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => App.init());
+        } else {
+            App.init();
+        }
+    </script>
+</body>
+</html>
